@@ -90,44 +90,44 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
-- name: Application observability for AWS
-  # You may pin to the exact commit or the version.
-  # uses: aws-actions/application-observability-for-aws@3ad2bc7d604dc6853b503f18ad4d5495dcf4ee08
-  uses: aws-actions/application-observability-for-aws@v1.2.1
-  with:
-    # The bot name to respond to in comments (e.g., @awsapm)
-    bot_name: # optional, default is @awsapm
-    # The branch to merge PRs into (defaults to repository default branch)
-    target_branch: # optional
-    # Prefix for branches created by the action (e.g., 'awsapm/', 'awsapm-')
-    branch_prefix: # optional, default is awsapm/
-    # Comma-separated list of GitHub usernames allowed to use this action even without write access. Empty string (default) means only users with write/admin access can use it. The single value '*' allows ANY user to trigger the action, which removes the trust boundary entirely - see docs/security.md before using it.
-    allowed_non_write_users: # optional, default is 
-    # GitHub token to use for API calls. If not provided, uses the default GitHub Actions token.
-    github_token: # optional, default is ${{ github.token }}
-    # Custom instructions to guide the AI agent's analysis and actions
-    custom_prompt: # optional, default is 
-    # CLI tool to use for investigation
-    cli_tool: # optional, default is claude_code
-    # Path to AI agent execution output file (used to post results back to GitHub). For claude_code path, pass this from claude-code-base-action outputs in a second call to this action.
-    output_file: # optional
-    # Execution status from AI agent (success or failure). Only used when output_file is provided.
-    output_status: # optional
-    # GitHub comment ID to update with results (required for Step 3 - pass from Step 1 output: steps.prepare.outputs.awsapm_comment_id)
-    comment_id: # optional
-    # Enable CloudWatch MCP server for metrics, alarms, and log insights
-    enable_cloudwatch_mcp: # optional, default is true
-    # Enable integration test mode (internal use only)
-    test_mode: # optional, default is false
-    - name: Metrics embed
-  uses: lowlighter/metrics@v3.34
+      - name: Application observability for AWS
+        # You may pin to the exact commit or the version.
+        # uses: aws-actions/application-observability-for-aws@3ad2bc7d604dc6853b503f18ad4d5495dcf4ee08
+        uses: aws-actions/application-observability-for-aws@v1.2.1
+        with:
+          # The bot name to respond to in comments (e.g., @awsapm)
+          bot_name: # optional, default is @awsapm
+          # The branch to merge PRs into (defaults to repository default branch)
+          target_branch: # optional
+          # Prefix for branches created by the action (e.g., 'awsapm/', 'awsapm-')
+          branch_prefix: # optional, default is awsapm/
+          # Comma-separated list of GitHub usernames allowed to use this action even without write access. Empty string (default) means only users with write/admin access can use it. The single value '*' allows ANY user to trigger this action, which removes the trust boundary entirely - see docs/security.md before using it.
+          allowed_non_write_users: # optional, default is 
+          # GitHub token to use for API calls. If not provided, uses the default GitHub Actions token.
+          github_token: # optional, default is ${{ github.token }}
+          # Custom instructions to guide the AI agent's analysis and actions
+          custom_prompt: # optional, default is 
+          # CLI tool to use for investigation
+          cli_tool: # optional, default is claude_code
+          # Path to AI agent execution output file (used to post results back to GitHub). For claude_code path, pass this from claude-code-base-action outputs in a second call to this action.
+          output_file: # optional
+          # Execution status from AI agent (success or failure). Only used when output_file is provided.
+          output_status: # optional
+          # GitHub comment ID to update with results (required for Step 3 - pass from Step 1 output: steps.prepare.outputs.awsapm_comment_id)
+          comment_id: # optional
+          # Enable CloudWatch MCP server for metrics, alarms, and log insights
+          enable_cloudwatch_mcp: # optional, default is true
+          # Enable integration test mode (internal use only)
+          test_mode: # optional, default is false
+      - name: Metrics embed
+        uses: lowlighter/metrics@v3.34
 
-  - name: actions-markdoc
-  # You may pin to the exact commit or the version.
-  # uses: OXY2DEV/markdoc@db08e37fc6073914d09f73e2a4318ae5bdf407ff
-  uses: OXY2DEV/markdoc@v3
-  with:
-    # Help file genration configuration
-    config: # optional, default is { "doc/help.txt": [ "README.md" ] }
-    # Directories where help files should be generated
-    help_dirs: # optional, default is [ "doc" ]
+      - name: actions-markdoc
+        # You may pin to the exact commit or the version.
+        # uses: OXY2DEV/markdoc@db08e37fc6073914d09f73e2a4318ae5bdf407ff
+        uses: OXY2DEV/markdoc@v3
+        with:
+          # Help file genration configuration
+          config: # optional, default is { "doc/help.txt": [ "README.md" ] }
+          # Directories where help files should be generated
+          help_dirs: # optional, default is [ "doc" ]
