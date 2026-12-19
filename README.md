@@ -23,7 +23,7 @@ Open http://localhost:8000/ to preview the site. The professional form loads onl
 
 ## Hosting
 
-Netlify is the canonical production host. `netlify.toml` sets the static publish directory to `docs` and runs the integrity check before deployment. There is no framework build or production dependency installation.
+Netlify is the canonical production host. `netlify.toml` sets the static publish directory to `docs` and runs the integrity check before deployment. There is no framework build or production dependency installation. The Next.js runtime is explicitly skipped because this site uses plain HTML, CSS and JavaScript.
 
 GitHub Actions validates changes to main and pull requests. The optional GitHub Pages mirror can be deployed manually from main if Pages is configured for Actions. Only `docs/` is published; imported projects and repository tooling are excluded. The repository import workflow is manual to avoid automated writes and unrelated deployment churn.
 
