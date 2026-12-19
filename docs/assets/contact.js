@@ -16,14 +16,39 @@
     let script;
     let finished = false;
     let timer;
+    const onReady = event => {
+      if (event.detail?.formId === '48bc89bf-e667-4b06-a611-2761f15f9b0e') ready();
+    };
+    window.addEventListener('hs-form-event:on-ready', onReady);
+
+    function cleanup() {
+      clearTimeout(timer);
+      window.removeEventListener('hs-form-event:on-ready', onReady);
+    }
+
+    function ready() {
+      if (finished || attempt !== generation) return;
+      finished = true;
+      cleanup();
+      button.disabled = false;
+      button.hidden = true;
+      status.textContent = 'Professional inquiry form loaded.';
+      container.querySelector('iframe')?.setAttribute('title', 'Professional inquiry form');
+    }
 
     function fail() {
       if (finished || attempt !== generation) return;
       finished = true;
-      clearTimeout(timer);
+      cleanup();
       script?.remove();
-      target.replaceChildren();
-      status.textContent = 'The form could not load. Check your connection or browser privacy settings and try again.';
+      if (container.querySelector('iframe') || container.querySelector('form')) {
+        // Some embed versions render successfully without a compatible callback.
+        // Never discard an already-rendered form or any input on a timeout.
+        status.textContent = 'If the form is visible below, you can complete it. Otherwise, try loading it again.';
+      } else {
+        target.replaceChildren();
+        status.textContent = 'The form could not load. Check your connection or browser privacy settings and try again.';
+      }
       button.disabled = false;
       button.textContent = 'Retry loading form';
     }
@@ -37,15 +62,7 @@
           portalId: '248264506',
           formId: '48bc89bf-e667-4b06-a611-2761f15f9b0e',
           target: '#' + container.id,
-          onFormReady: () => {
-            if (finished || attempt !== generation) return;
-            finished = true;
-            clearTimeout(timer);
-            button.disabled = false;
-            button.hidden = true;
-            status.textContent = 'Professional inquiry form loaded.';
-            container.querySelector('iframe')?.setAttribute('title', 'Professional inquiry form');
-          }
+          onFormReady: ready
         });
       } catch {
         fail();

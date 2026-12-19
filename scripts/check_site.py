@@ -60,7 +60,7 @@ for file in sorted(SITE.glob("*.html")):
         if page.meta.get("robots") != "noindex":
             errors.append("404.html must not be indexed")
         continue
-    expected = ORIGIN + ("/" if file.name == "index.html" else "/" + file.name)
+    expected = ORIGIN + ("/" if file.name == "index.html" else "/" + file.stem)
     if page.canonical != [expected] or not page.meta.get("description"):
         errors.append(f"{file.name}: missing or incorrect canonical/description")
     if "#main" not in page.links:
@@ -80,6 +80,8 @@ for name, page in pages.items():
             dest = SITE / path.lstrip("/")
             if dest.is_dir():
                 dest /= "index.html"
+            elif not dest.exists() and not dest.suffix:
+                dest = dest.with_suffix(".html")
         if not dest.is_file() or not dest.resolve().is_relative_to(SITE.resolve()):
             errors.append(f"{name}: missing or unsafe local target {link}")
         elif u.fragment and dest.name in pages and u.fragment not in pages[dest.name].ids:

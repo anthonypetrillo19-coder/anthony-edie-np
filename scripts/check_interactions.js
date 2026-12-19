@@ -9,6 +9,7 @@ function element() {
   return {
     handlers: {}, attrs: {}, children: [], hidden: true, disabled: false,
     addEventListener(name, fn) { this.handlers[name] = fn; },
+    removeEventListener(name) { delete this.handlers[name]; },
     setAttribute(name, value) { this.attrs[name] = value; },
     replaceChildren(...nodes) { this.children = nodes; },
     querySelector() { return null; },
@@ -19,7 +20,7 @@ function element() {
 const button = element(), status = element(), target = element();
 const added = [], timers = [];
 const context = {
-  window: {},
+  window: element(),
   document: {
     getElementById: id => ({'load-form': button, 'form-status': status, 'hubspot-professional-form': target}[id]),
     createElement: element,
@@ -47,7 +48,7 @@ context.window.hbspt = {forms: {create(options) {
   assert.equal(options.formId, '48bc89bf-e667-4b06-a611-2761f15f9b0e');
   assert.equal(options.region, 'na2');
   assert.match(options.target, /^#professional-form-attempt-/);
-  options.onFormReady();
+  context.window.handlers["hs-form-event:on-ready"]({detail: {formId: options.formId}});
 }}};
 added[2].onload();
 assert.equal(button.hidden, true);
