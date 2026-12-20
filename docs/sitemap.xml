@@ -1,23 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://anthony-aprn.netlify.app/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://anthony-aprn.netlify.app/contact.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://anthony-aprn.netlify.app/adhd-treatment-pennsylvania.html</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
-  <url>
-    <loc>https://anthony-aprn.netlify.app/medication-management-pennsylvania.html</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
+  <url><loc>https://anthony-aprn.netlify.app/anxiety-treatment-pennsylvania</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anthony-aprn.netlify.app/depression-treatment-pennsylvania</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anthony-aprn.netlify.app/initial-psychiatric-evaluation-pennsylvania</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anthony-aprn.netlify.app/prepare-for-psychiatric-appointment</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anthony-aprn.netlify.app/questions-about-psychiatric-medication</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anthony-aprn.netlify.app/resources</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anthony-aprn.netlify.app/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anthony-aprn.netlify.app/contact</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anthony-aprn.netlify.app/adhd-treatment-pennsylvania</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://anthony-aprn.netlify.app/medication-management-pennsylvania</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
