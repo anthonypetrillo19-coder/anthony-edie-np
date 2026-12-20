@@ -1,43 +1,25 @@
-# Next.js on Netlify Platform Starter
+# Anthony Edie, PMHNP-BC — Secondary website redirect
 
-[Live Demo](https://nextjs-platform-starter.netlify.app/)
+This repository is intentionally a dependency-free redirect deployment, not a second practice website.
 
-A modern starter based on Next.js 16 (App Router), Tailwind, and [Netlify Core Primitives](https://docs.netlify.com/core/overview/#develop) (Edge Functions, Image CDN, Blob Store).
+- Canonical website: https://anthony-edie-np.netlify.app/
+- Patient appointments: https://growtherapy.com/invite/dpu04bgvrn2s
+- Nonclinical professional inquiries: https://anthony-edie-np.netlify.app/contact
 
-In this site, Netlify Core Primitives are used both implictly for running Next.js features (e.g. Route Handlers, image optimization via `next/image`, and more) and also explicitly by the user code.
+Previous Netlify demo application files are retained in Git history, but are no longer part of the current deployment. There are no functions, client-side scripts, form submissions, analytics, or blob storage in the current redirect site.
 
-Implicit usage means you're using any Next.js functionality and everything "just works" when deployed - all the plumbing is done for you. Explicit usage is framework-agnostic and typically provides more features than what Next.js exposes.
+## Deployment
 
-## Deploying to Netlify
+Connect this repository on branch `main` to the secondary Netlify project only. Its desired project address is https://anthony-edie.netlify.app/ (subject to availability and Netlify configuration). Do not change the primary site's repository or deployment settings.
 
-Click the button below to deploy this template to your Netlify account.
+Netlify should use the checked-in `netlify.toml`: publish directory `redirect-site`, with a simple file-presence build command. No dependency installation or framework setup is required. `redirect-site/_redirects` sends known equivalent paths to the canonical site and redirects the root and remaining paths to its homepage; rules are permanent and forced. The HTML page is a fallback for hosts without Netlify redirect support.
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/next-platform-starter)
+## Verify after deployment
 
-## Developing Locally
+- Visit the secondary homepage and confirm a permanent 301 to the canonical homepage.
+- Visit `/contact`, both service routes, and `/sitemap.xml` on the secondary host; confirm the intended destinations.
+- Confirm an old demo path such as `/blobs` reaches the canonical homepage.
+- Check the Grow appointment link and separate professional-inquiry pathway on the primary site without submitting personal or health information.
+- Review any prior Netlify form configuration in the secondary project's dashboard; this repository no longer declares or submits a form.
 
-1. Clone this repository, then run `npm install` in its root directory.
-
-2. For the starter to have full functionality locally (e.g. edge functions, blob store), please ensure you have an up-to-date version of Netlify CLI. Run:
-
-```
-npm install netlify-cli@latest -g
-```
-
-3. Link your local repository to the deployed Netlify site. This will ensure you're using the same runtime version for both local development and your deployed site.
-
-```
-netlify link
-```
-
-4. Then, run the Next.js development server via Netlify CLI:
-
-```
-netlify dev
-```
-
-If your browser doesn't navigate to the site automatically, visit [localhost:8888](http://localhost:8888).
-
-## Resources
-
-- Check out the [Next.js on Netlify docs](https://docs.netlify.com/frameworks/next-js/overview/)
+Do not add intake forms, patient details, or tracking scripts to this redirect site.

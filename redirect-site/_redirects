@@ -1,0 +1,12 @@
+# Consolidate the secondary site into the canonical practice website.
+# Keep known patient-facing paths useful; everything else goes to the homepage.
+/contact                          https://anthony-edie-np.netlify.app/contact                         301!
+/contact.html                     https://anthony-edie-np.netlify.app/contact                         301!
+/adhd-treatment-pennsylvania      https://anthony-edie-np.netlify.app/adhd-treatment-pennsylvania     301!
+/adhd-treatment-pennsylvania.html https://anthony-edie-np.netlify.app/adhd-treatment-pennsylvania     301!
+/medication-management-pennsylvania https://anthony-edie-np.netlify.app/medication-management-pennsylvania 301!
+/medication-management-pennsylvania.html https://anthony-edie-np.netlify.app/medication-management-pennsylvania 301!
+/robots.txt                       https://anthony-edie-np.netlify.app/robots.txt                      301!
+/sitemap.xml                      https://anthony-edie-np.netlify.app/sitemap.xml                     301!
+/                                 https://anthony-edie-np.netlify.app/                                301!
+/*                                https://anthony-edie-np.netlify.app/                                301!

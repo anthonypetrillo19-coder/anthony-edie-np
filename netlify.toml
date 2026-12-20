@@ -1,3 +1,3 @@
 [build]
-  publish = ".next"
-  command = "npm run build"
+  publish = "redirect-site"
+  command = "test -s redirect-site/index.html && test -s redirect-site/_redirects && test -s redirect-site/_headers"
