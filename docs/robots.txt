@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anthony-edie-npp.netlify.app/sitemap.xml
+Sitemap: https://anthony-aprn.netlify.app/sitemap.xml
